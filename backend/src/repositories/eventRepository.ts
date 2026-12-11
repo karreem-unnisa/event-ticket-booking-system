@@ -164,6 +164,30 @@ export class EventRepository {
     return info.changes > 0;
   }
 
+  decrementSeatsIfAvailable(id: string, tickets: number, updatedAt: string): boolean {
+    const info = this.db
+      .prepare(
+        `UPDATE events
+         SET seats_available = seats_available - ?, updated_at = ?
+         WHERE id = ? AND seats_available >= ?`
+      )
+      .run(tickets, updatedAt, id, tickets);
+
+    return info.changes > 0;
+  }
+
+  incrementSeats(id: string, seats: number, updatedAt: string): boolean {
+    const info = this.db
+      .prepare(
+        `UPDATE events
+         SET seats_available = seats_available + ?, updated_at = ?
+         WHERE id = ?`
+      )
+      .run(seats, updatedAt, id);
+
+    return info.changes > 0;
+  }
+
   private mapRow(row: EventRow): EventRecord {
     return {
       id: row.id,
