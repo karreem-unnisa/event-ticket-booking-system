@@ -287,6 +287,11 @@ describe('Events API (/api/events)', () => {
       expect(byDate.status).toBe(200);
       expect(byDate.body.events).toHaveLength(1);
       expect(byDate.body.events[0].eventCode).toBe('PLAY-01');
+
+      const invalidRange = await request(appContext.app)
+        .get('/api/events/search?minPrice=200&maxPrice=50')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(invalidRange.status).toBe(400);
     });
   });
 

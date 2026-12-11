@@ -265,5 +265,18 @@ describe('Bookings & Seat Management API', () => {
       expect(cancelRes.status).toBe(400);
       expect(cancelRes.body.error).toMatch(/started|passed/i);
     });
+
+    it('returns 404 when booking or cancelling a non-existent resource', async () => {
+      const bookMissing = await request(appContext.app)
+        .post('/api/events/non-existent-id/book')
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ tickets: 1 });
+      expect(bookMissing.status).toBe(404);
+
+      const cancelMissing = await request(appContext.app)
+        .post('/api/bookings/non-existent-id/cancel')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(cancelMissing.status).toBe(404);
+    });
   });
 });
