@@ -2,10 +2,14 @@ import express from 'express';
 import cors from 'cors';
 import { initializeDatabase } from './db/database.js';
 import { UserRepository } from './repositories/userRepository.js';
+import { EventRepository } from './repositories/eventRepository.js';
 import { AuthService } from './services/authService.js';
+import { EventService } from './services/eventService.js';
 import { createAuthMiddleware } from './middleware/authMiddleware.js';
 import { AuthController } from './controllers/authController.js';
+import { EventController } from './controllers/eventController.js';
 import { createAuthRouter } from './routes/authRoutes.js';
+import { createEventRouter } from './routes/eventRoutes.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 export interface CreateAppOptions {
@@ -26,9 +30,12 @@ export function createApp(options: CreateAppOptions = {}) {
   });
 
   const userRepo = new UserRepository(db);
+  const eventRepo = new EventRepository(db);
   const authService = new AuthService(userRepo, jwtSecret);
+  const eventService = new EventService(eventRepo);
   const authMiddleware = createAuthMiddleware(authService);
   const authController = new AuthController(authService);
+  const eventController = new EventController(eventService);
 
   const app = express();
   app.use(cors());
@@ -39,6 +46,7 @@ export function createApp(options: CreateAppOptions = {}) {
   });
 
   app.use('/api/auth', createAuthRouter(authController, authMiddleware));
+  app.use('/api/events', createEventRouter(eventController, authMiddleware));
 
   app.use(errorHandler);
 
