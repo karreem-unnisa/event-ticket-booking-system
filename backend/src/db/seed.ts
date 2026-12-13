@@ -7,10 +7,7 @@ function futureIso(daysFromNow: number, hourUtc = 18): string {
   return date.toISOString();
 }
 
-/**
- * Populates initial upcoming sample events when starting the server on an empty
- * database so evaluators can explore and book events immediately.
- */
+
 export function seedSampleEventsIfEmpty(db: Database.Database): void {
   const countRow = db.prepare('SELECT COUNT(*) AS count FROM events').get() as { count: number };
   if (countRow.count > 0) {

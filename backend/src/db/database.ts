@@ -11,10 +11,7 @@ export interface DatabaseConfig {
   adminName?: string;
 }
 
-/**
- * Opens a file-backed SQLite database, applies schema migrations, and ensures
- * a default admin account exists so administrative workflows can be exercised.
- */
+
 export function initializeDatabase(config: DatabaseConfig): Database.Database {
   const resolvedPath = path.resolve(config.dbPath);
   fs.mkdirSync(path.dirname(resolvedPath), { recursive: true });

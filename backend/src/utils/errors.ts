@@ -1,6 +1,4 @@
-/**
- * Base operational error with HTTP status code for clean API error mapping.
- */
+
 export class AppError extends Error {
   public readonly statusCode: number;
 

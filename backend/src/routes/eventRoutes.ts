@@ -13,7 +13,6 @@ export function createEventRouter(
   router.use(authMiddleware.authenticate);
 
   router.get('/', controller.list);
-  // Registered before '/:id' so 'search' is not treated as an event id
   router.get('/search', controller.search);
   router.get('/:id', controller.getById);
 

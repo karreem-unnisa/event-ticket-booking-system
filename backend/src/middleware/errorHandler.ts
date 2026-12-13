@@ -19,7 +19,6 @@ export function errorHandler(
     return;
   }
 
-  // Handle SQLite unique constraint violations safely if they slip past service checks
   if (
     typeof err === 'object' &&
     err !== null &&
